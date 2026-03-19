@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Master Timetable</title>
+    <style>
+        body { font-family: sans-serif; background: #f4f7f6; }
+        table { width: 95%; margin: 20px auto; border-collapse: collapse; background: white; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: center; }
+        th { background: #2c3e50; color: white; }
+        .subject { font-weight: bold; color: #2980b9; display: block; }
+        .staff { color: #666; font-size: 0.85em; }
+        .sub-active { background-color: #fff0f0; }
+        .sub-tag { background: #e74c3c; color: white; padding: 2px 5px; border-radius: 4px; font-size: 0.8em; font-weight: bold; margin-top: 5px; display: inline-block; }
+    </style>
+</head>
+<body>
+    <h2 style="text-align:center;">Live Master Board</h2>
+    <table>
+        <tr>
+            <th>Class & Day</th>
+            {% for i in range(1, 7) %}<th>P{{i}}</th>{% endfor %}
+        </tr>
+        {% for (cls, day), periods in data.items() %}
+        <tr>
+            <td><strong>{{ cls }}</strong><br><small>{{ day }}</small></td>
+            {% for p in range(1, 7) %}
+                {% set info = periods[p] %}
+                <td class="{{ 'sub-active' if info and info.sub else '' }}">
+                    {% if info %}
+                        <span class="subject">{{ info.subject }}</span>
+                        <span class="staff">{{ info.original }}</span>
+                        {% if info.sub %}
+                            <div class="sub-tag">SUB: {{ info.sub }}</div>
+                        {% endif %}
+                    {% else %}-{% endif %}
+                </td>
+            {% endfor %}
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

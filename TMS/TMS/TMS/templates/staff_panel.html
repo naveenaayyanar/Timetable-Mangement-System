@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Staff Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>Welcome, {{ name }}</h2>
+        <hr>
+
+        <h3>Your Fixed Weekly Schedule</h3>
+        <table border="1" style="width:100%; margin-bottom: 20px;">
+            <tr style="background:#eee;">
+                <th>Day</th><th>P1</th><th>P2</th><th>P3</th><th>P4</th><th>P5</th><th>P6</th>
+            </tr>
+            {% for day_name, p_data in my_schedule.items() %}
+            <tr>
+                <td><b>{{ day_name }}</b></td>
+                {% for p in range(1,7) %}
+                    <td>{{ p_data[p] }}</td>
+                {% endfor %}
+            </tr>
+            {% endfor %}
+        </table>
+
+        <hr>
+
+        <h3>Daily Attendance Action</h3>
+        <p>If you cannot attend today, click <b>Absent</b> to trigger automatic substitution.</p>
+        <form action="/mark_attendance" method="POST">
+            <button name="status" value="Present" style="background:green; color:white; padding:10px;">I AM PRESENT</button>
+            <button name="status" value="Absent" style="background:red; color:white; padding:10px;">I AM ABSENT</button>
+        </form>
+        
+        <br><a href="/logout">Logout</a>
+    </div>
+</body>
+</html>

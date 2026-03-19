@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HOD Control Panel</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>👨‍💼 HOD Control Panel</h1>
+    
+    <div style="display: flex; justify-content: space-around; padding: 20px;">
+        <div style="background: white; padding: 20px; border-radius: 8px; width: 45%;">
+            <h3>Add New Staff</h3>
+            <form action="/admin/add_staff" method="POST">
+                <input type="text" name="name" placeholder="Name" required>
+                <button type="submit" style="background: green; color: white;">Add Staff</button>
+            </form>
+            <hr>
+            <h3>Current Staff List</h3>
+            <table border="1" style="width: 100%;">
+                <tr><th>Name</th><th>Weekly Subs</th><th>Action</th></tr>
+                {% for s in staff %}
+                <tr>
+                    <td>{{ s.name }}</td>
+                    <td>{{ s.subs_count }} / 3</td>
+                    <td><a href="/admin/delete_staff/{{ s.id }}" style="background: red; padding: 2px 5px;">Delete</a></td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+
+        <div style="background: white; padding: 20px; border-radius: 8px; width: 45%;">
+            <h3>Recent Attendance Activity</h3>
+            <table border="1" style="width: 100%;">
+                <tr style="background: #eee;"><th>Staff</th><th>Status</th><th>Time</th></tr>
+                {% for log in logs %}
+                <tr>
+                    <td>{{ log.staff_name }}</td>
+                    <td style="color: {{ 'red' if log.status == 'Absent' else 'green' }}">{{ log.status }}</td>
+                    <td>{{ log.timestamp }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+    </div>
+    <br>
+    <a href="/master">Back to Master Table</a>
+</body>
+</html>

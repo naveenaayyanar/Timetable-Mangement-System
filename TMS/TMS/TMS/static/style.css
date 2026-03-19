@@ -1,0 +1,46 @@
+body {
+    font-family: Arial;
+    background: #f5f5f5;
+    text-align: center;
+}
+
+h1, h2 {
+    color: #333;
+}
+
+table {
+    margin: auto;
+    border-collapse: collapse;
+    width: 80%;
+    background: white;
+}
+
+th, td {
+    padding: 10px;
+    border: 1px solid #999;
+}
+
+th {
+    background: #4CAF50;
+    color: white;
+}
+
+td {
+    background: #f9f9f9;
+}
+
+a {
+    text-decoration: none;
+    color: white;
+    background: #4CAF50;
+    padding: 10px 15px;
+    border-radius: 5px;
+}
+
+a:hover {
+    background: #45a049;
+}
+
+.container {
+    margin-top: 50px;
+}

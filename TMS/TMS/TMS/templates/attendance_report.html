@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head><title>Attendance Report</title></head>
+<body>
+    <h2>Today's Attendance Clicks</h2>
+    <table border="1" style="width: 60%;">
+        <tr style="background: #333; color: white;">
+            <th>Staff Name</th>
+            <th>Status</th>
+            <th>Time of Click</th>
+        </tr>
+        {% for log in logs %}
+        <tr>
+            <td>{{ log.staff_name }}</td>
+            <td style="color: {{ 'red' if log.status == 'Absent' else 'green' }}">
+                {{ log.status }}
+            </td>
+            <td>{{ log.timestamp }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <br><a href="/master">Back</a>
+</body>
+</html>
